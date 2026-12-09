@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Geometry Dash Original</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>GD Original</title>
+<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
 body{margin:0;background:#050510;color:#fff;font-family:sans-serif;overflow:hidden;height:100vh;display:flex;flex-direction:column}
 .menu{padding:16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;flex:1;background:radial-gradient(circle at top,#1a2a6c,#050510)}
-.lvl{background:rgba(15,23,42,.85);border:2px solid #00f5d4;box-shadow:0 0 15px #00f5d433;border-radius:14px;padding:15px;display:flex;justify-content:space-between;align-items:center}
-.lvl:active{transform:scale(.97)}
+.lvl{background:rgba(15,23,42,.85);border:2px solid #00f5d4;border-radius:14px;padding:15px;display:flex;justify-content:space-between;align-items:center}
 .tag{background:#ffd60a;color:#000;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:900}
 .gw{position:relative;flex:1;display:none}
 canvas{width:100%;height:100%;display:block}
@@ -22,7 +21,7 @@ canvas{width:100%;height:100%;display:block}
 <body>
 <div class="menu" id="m">
   <div style="display:flex;justify-content:space-between;align-items:center">
-    <h2 style="margin:0;color:#ffd60a;letter-spacing:1px;text-shadow:0 0 12px #ffd60a">GEOMETRY DASH</h2>
+    <h2 style="margin:0;color:#ffd60a">GEOMETRY DASH</h2>
     <button id="sb" onclick="snd=!snd;if(!snd&&aud)aud.pause();this.innerText=snd?'🔊 ВКЛ':'🔇 ВЫКЛ'" style="background:#0f172a;border:1px solid #00f5d4;color:#fff;padding:6px 12px;border-radius:8px;font-weight:700">🔊 ВКЛ</button>
   </div>
   <div id="ll" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -37,20 +36,11 @@ canvas{width:100%;height:100%;display:block}
 </div>
 <script>
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand();}
-// 1-шип, 2-блок, 3-батут, 4-портал корабля, 5-портал куба, 6-верх.шип, 7-сфера, 8-волна, 9-монета, 10-переворот гравитации, 11-нормальная гравитация
 const L=[
-{id:0,n:"Stereo Madness",mp3:"stereo.mp3",d:"Easy ★",s:6.4,c1:"#0a1931",c2:"#185adb",bpm:128,l:7600,
- notes:[330,330,392,330,440,330,392,330,330,330,392,330,494,440,392,330,294,294,349,294,392,294,349,294,262,262,330,262,392,330,294,247],
- m:[[550,1,0],[900,1,0],[932,1,0],[1300,2,0],[1420,2,1],[1540,2,2],[1660,2,2],[1700,9,3],[2050,1,0],[2082,1,0],[2400,2,0],[2432,2,0],[2560,7,2],[2800,2,2],[3150,1,0],[3182,1,0],[3214,1,0],[3550,4,0],[3850,2,0],[3850,6,5],[4150,2,2],[4150,6,6],[4450,9,4],[4500,2,1],[4850,5,0],[5150,3,0],[5400,2,2],[5750,1,0],[5782,1,0],[6100,2,0],[6220,2,1],[6340,2,2],[6700,1,0],[6732,1,0],[6764,1,0],[7150,3,0],[7350,9,3]]},
-{id:1,n:"Back On Track",mp3:"backontrack.mp3",d:"Normal ★★",s:7.0,c1:"#3c096c",c2:"#9d4edd",bpm:140,l:8000,
- notes:[392,440,494,587,494,440,392,330,392,440,494,659,587,494,440,392,349,392,440,523,440,392,349,294,330,392,440,494,440,392,330,294],
- m:[[480,3,0],[730,2,2],[762,2,2],[920,7,3],[1160,2,3],[1200,9,4],[1500,1,0],[1532,1,0],[1820,2,0],[1860,3,1],[2140,2,3],[2450,1,0],[2482,1,0],[2514,1,0],[2850,4,0],[3150,2,1],[3150,6,6],[3500,2,3],[3500,9,1],[3850,2,0],[3850,6,5],[4200,5,0],[4500,3,0],[4750,2,2],[4950,7,3],[5200,2,3],[5550,1,0],[5582,1,0],[5950,3,0],[6200,2,2],[6550,1,0],[6582,1,0],[6614,1,0],[7000,3,0],[7250,7,3],[7500,2,3],[7700,9,4]]},
-{id:2,n:"Clubstep",mp3:"clubstep.mp3",d:"Demon 😈",s:7.9,c1:"#1a0000",c2:"#800000",bpm:150,l:8400,
- notes:[220,220,262,220,247,220,196,220,220,220,294,262,247,220,196,175,220,220,262,220,330,294,262,247,220,196,175,165,175,196,220,247],
- m:[[450,1,0],[482,1,0],[740,7,1],[960,2,1],[1000,1,2],[1280,2,0],[1320,3,1],[1600,2,3],[1640,9,4],[1950,1,0],[1982,1,0],[2014,1,0],[2350,4,0],[2620,2,0],[2620,6,4],[2920,2,3],[2920,6,6],[3220,2,1],[3220,6,5],[3520,8,0],[3800,2,0],[3800,6,4],[4100,2,3],[4100,9,1],[4400,2,1],[4400,6,5],[4700,5,0],[5000,10,0],[5400,6,6],[5800,11,0],[6150,3,0],[6400,7,3],[6650,2,3],[7000,1,0],[7032,1,0],[7064,1,0],[7450,3,0],[7700,9,3],[8050,1,0]]},
-{id:3,n:"Fingerdash",mp3:"fingerdash.mp3",d:"Insane 🔥",s:8.6,c1:"#10002b",c2:"#7b2cbf",bpm:162,l:8800,
- notes:[294,294,440,294,349,392,294,262,294,294,440,294,523,494,440,392,294,294,440,294,349,392,440,523,587,523,440,392,349,330,294,262],
- m:[[420,3,0],[670,2,2],[710,3,2],[980,2,4],[1020,9,5],[1300,1,0],[1332,1,0],[1364,1,0],[1620,7,1],[1860,2,1],[2180,4,0],[2450,2,1],[2450,6,5],[2750,2,2],[2750,6,6],[3050,2,0],[3050,6,4],[3350,5,0],[3620,3,0],[3870,7,3],[4120,2,3],[4420,8,0],[4700,2,0],[4700,6,4],[5000,2,3],[5000,9,1],[5300,2,1],[5300,6,5],[5600,5,0],[5900,10,0],[6300,6,6],[6700,11,0],[7050,1,0],[7082,1,0],[7114,1,0],[7500,3,0],[7750,2,2],[8100,1,0],[8132,1,0],[8450,9,2]]}
+{id:0,n:"Stereo Madness",mp3:"stereo.mp3",d:"Easy ★",s:6.4,c1:"#0a1931",c2:"#185adb",bpm:128,l:7600,notes:[330,330,392,330,440,330,392,330,330,330,392,330,494,440,392,330],m:[[550,1,0],[900,1,0],[932,1,0],[1300,2,0],[1420,2,1],[1540,2,2],[1660,2,2],[1700,9,3],[2050,1,0],[2082,1,0],[2400,2,0],[2560,7,2],[2800,2,2],[3150,1,0],[3182,1,0],[3214,1,0],[3550,4,0],[3850,2,0],[3850,6,5],[4150,2,2],[4150,6,6],[4450,9,4],[4850,5,0],[5150,3,0],[5400,2,2],[5750,1,0],[5782,1,0],[6100,2,0],[6220,2,1],[6340,2,2],[6700,1,0],[6732,1,0],[6764,1,0],[7150,3,0],[7350,9,3]]},
+{id:1,n:"Back On Track",mp3:"backontrack.mp3",d:"Normal ★★",s:7.0,c1:"#3c096c",c2:"#9d4edd",bpm:140,l:8000,notes:[392,440,494,587,494,440,392,330,392,440,494,659,587,494,440,392],m:[[480,3,0],[730,2,2],[920,7,3],[1160,2,3],[1200,9,4],[1500,1,0],[1532,1,0],[1820,2,0],[1860,3,1],[2140,2,3],[2450,1,0],[2482,1,0],[2514,1,0],[2850,4,0],[3150,2,1],[3150,6,6],[3500,2,3],[3500,9,1],[3850,2,0],[3850,6,5],[4200,5,0],[4500,3,0],[4750,2,2],[4950,7,3],[5200,2,3],[5550,1,0],[5582,1,0],[5950,3,0],[6200,2,2],[6550,1,0],[6582,1,0],[6614,1,0],[7000,3,0],[7250,7,3],[7500,2,3],[7700,9,4]]},
+{id:2,n:"Clubstep",mp3:"clubstep.mp3",d:"Demon 😈",s:7.9,c1:"#1a0000",c2:"#800000",bpm:150,l:8400,notes:[220,220,262,220,247,220,196,220,220,220,294,262,247,220,196,175],m:[[450,1,0],[482,1,0],[740,7,1],[960,2,1],[1000,1,2],[1280,2,0],[1320,3,1],[1600,2,3],[1640,9,4],[1950,1,0],[1982,1,0],[2014,1,0],[2350,4,0],[2620,2,0],[2620,6,4],[2920,2,3],[2920,6,6],[3220,2,1],[3220,6,5],[3520,8,0],[3800,2,0],[3800,6,4],[4100,2,3],[4100,9,1],[4400,2,1],[4400,6,5],[4700,5,0],[5000,10,0],[5400,6,6],[5800,11,0],[6150,3,0],[6400,7,3],[6650,2,3],[7000,1,0],[7032,1,0],[7064,1,0],[7450,3,0],[7700,9,3],[8050,1,0]]},
+{id:3,n:"Fingerdash",mp3:"fingerdash.mp3",d:"Insane 🔥",s:8.6,c1:"#10002b",c2:"#7b2cbf",bpm:162,l:8800,notes:[294,294,440,294,349,392,294,262,294,294,440,294,523,494,440,392],m:[[420,3,0],[670,2,2],[710,3,2],[980,2,4],[1020,9,5],[1300,1,0],[1332,1,0],[1364,1,0],[1620,7,1],[1860,2,1],[2180,4,0],[2450,2,1],[2450,6,5],[2750,2,2],[2750,6,6],[3050,2,0],[3050,6,4],[3350,5,0],[3620,3,0],[3870,7,3],[4120,2,3],[4420,8,0],[4700,2,0],[4700,6,4],[5000,2,3],[5000,9,1],[5300,2,1],[5300,6,5],[5600,5,0],[5900,10,0],[6300,6,6],[6700,11,0],[7050,1,0],[7082,1,0],[7114,1,0],[7500,3,0],[7750,2,2],[8100,1,0],[8132,1,0],[8450,9,2]]}
 ];
 let best={},snd=true,ac=null,mt=null,aud=null;
 try{best=JSON.parse(localStorage.getItem("gdo")||"{}");}catch(e){}
@@ -61,20 +51,10 @@ function beep(f,d,t="sawtooth",v=0.045){
   o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}
 }
 function playMusic(lv){
-  if(mt)clearInterval(mt);if(aud){aud.pause();aud=null;}
-  if(!snd)return;
-  // Сначала пробуем включить настоящий MP3-файл из репозитория GitHub
+  if(mt)clearInterval(mt);if(aud){aud.pause();aud=null;}if(!snd)return;
   const a=new Audio(lv.mp3);
   a.play().then(()=>{aud=a;}).catch(()=>{
-    // Если MP3 ещё не загружен в репозиторий — играет встроенный синт оригинала
-    let s=0;
-    mt=setInterval(()=>{
-      if(!run||!snd)return;
-      const f=lv.notes[s%lv.notes.length];
-      beep(f,0.14,"sawtooth",0.04);
-      if(s%2===0)beep(f/4,0.12,"triangle",0.09);
-      s++;
-    },30000/lv.bpm);
+    let s=0;mt=setInterval(()=>{if(!run||!snd)return;const f=lv.notes[s%lv.notes.length];beep(f,0.14,"sawtooth",0.04);if(s%2===0)beep(f/4,0.12,"triangle",0.09);s++;},30000/lv.bpm);
   });
 }
 function dm(){document.getElementById("ll").innerHTML=L.map(x=>`<div class="lvl" onclick="go(${x.id})"><div><b style="font-size:17px">${x.n}</b><div style="font-size:12px;opacity:.85;margin-top:4px">Рекорд: <b style="color:#00f5d4">${best[x.id]||0}%</b></div></div><span class="tag">${x.d}</span></div>`).join("");}
@@ -83,7 +63,7 @@ let cur=null,run=false,hld=false,canOrb=false,att=1,px=85,py=0,vy=0,rot=0,md="c"
 function go(id){cur=L[id];att=1;document.getElementById("m").style.display="none";document.getElementById("gw").style.display="block";c.width=innerWidth;c.height=innerHeight;rst();if(!run){run=true;requestAnimationFrame(lp);}}
 function exit(){run=false;clearInterval(mt);if(aud)aud.pause();document.getElementById("gw").style.display="none";document.getElementById("m").style.display="flex";dm();}
 function rst(){px=85;py=c.height-142;vy=0;rot=0;md="c";grav=1;og=true;cx=0;coins=[];trail=[];parts=[];playMusic(cur);}
-function die(){beep(95,0.25,"sawtooth",0.12);for(let i=0;i<18;i++)parts.push({x:px+16,y:py+16,vx:(Math.random()-.5)*13,vy:(Math.random()-.5)*13,l:24});att++;rst();}
+function die(){beep(95,0.25,"sawtooth",0.12);for(let i=0;i<15;i++)parts.push({x:px+16,y:py+16,vx:(Math.random()-.5)*12,vy:(Math.random()-.5)*12,l:22});att++;rst();}
 onpointerdown=e=>{if(e.target.tagName!=="BUTTON"){hld=true;canOrb=true;if(run&&md==="c"&&og){vy=-13.2*grav;og=false;beep(540,0.08,"square",0.05);}}};
 onpointerup=()=>{hld=false;canOrb=false;};
 function lp(){
@@ -94,10 +74,8 @@ function lp(){
   for(let gy=T;gy<G;gy+=gs){x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke();}
   x.fillStyle="#05050d";x.fillRect(0,G,W,110);x.fillRect(0,0,W,T);
   x.strokeStyle="#00f5d4";x.lineWidth=3;x.beginPath();x.moveTo(0,G);x.lineTo(W,G);x.moveTo(0,T);x.lineTo(W,T);x.stroke();
-
   cx+=cur.s;let p=Math.min(100,Math.floor(cx/cur.l*100));document.getElementById("pf").style.width=p+"%";document.getElementById("pc").innerText=p+"%";
   if(p>(best[cur.id]||0)){best[cur.id]=p;try{localStorage.setItem("gdo",JSON.stringify(best));}catch(e){}}
-
   if(md==="c"){
     if(hld&&og){vy=-13.2*grav;og=false;beep(540,0.08,"square",0.05);}
     vy+=0.78*grav;py+=vy;
@@ -112,23 +90,14 @@ function lp(){
     trail.push({x:px+16,y:py+16});if(trail.length>25)trail.shift();
     if(py>=G-S||py<=T)die();
   }
-
   x.fillStyle="#fff8";x.font="bold 18px sans-serif";x.fillText("Attempt "+att,210-cx,G-75);
-
-  if(md==="w"&&trail.length>1){
-    x.strokeStyle="#00f5d4";x.lineWidth=6;x.beginPath();
-    trail.forEach((pt,idx)=>{pt.x-=cur.s;idx===0?x.moveTo(pt.x,pt.y):x.lineTo(pt.x,pt.y);});x.stroke();
-  }
-
+  if(md==="w"&&trail.length>1){x.strokeStyle="#00f5d4";x.lineWidth=6;x.beginPath();trail.forEach((pt,idx)=>{pt.x-=cur.s;idx===0?x.moveTo(pt.x,pt.y):x.lineTo(pt.x,pt.y);});x.stroke();}
   for(let idx=0;idx<cur.m.length;idx++){
     const[ox,t,oy]=cur.m[idx];const sx=ox-cx+px;if(sx<-50||sx>W+50)continue;const by=G-S-oy*S;
-    if(t===1){
-      x.fillStyle="#ff2a5f";x.beginPath();x.moveTo(sx,by+S);x.lineTo(sx+16,by+4);x.lineTo(sx+S,by+S);x.closePath();x.fill();
-      x.strokeStyle="#fff";x.lineWidth=1.5;x.stroke();
-      if(px+25>sx+6&&px+7<sx+26&&py+28>by+10&&py+6<by+S)die();
-    }else if(t===6){
-      x.fillStyle="#ff2a5f";x.beginPath();x.moveTo(sx,by);x.lineTo(sx+16,by+28);x.lineTo(sx+S,by);x.closePath();x.fill();
-      x.strokeStyle="#fff";x.lineWidth=1.5;x.stroke();
+    if(t===1){x.fillStyle="#ff2a5f";x.beginPath();x.moveTo(sx,by+S);x.lineTo(sx+16,by+4);x.lineTo(sx+S,by+S);x.closePath();x.fill();x.strokeStyle="#fff";x.lineWidth=1.5;x.stroke();if(px+25>sx+6&&px+7<sx+26&&py+28>by+10&&py+6<by+S)die();}
+    else if(t===6){x.fillStyle="#ff2a5f";x.beginPath();x.moveTo(sx,by);x.lineTo(sx+16,by+28);x.lineTo(sx+S,by);x.closePath();x.fill();x.strokeStyle="#fff";x.lineWidth=1.5;x.stroke();if(px+25>sx+6&&px+7<sx+26&&py+26>by&&py+4<by+22)die();}
+    else if(t===2){x.fillStyle="#0f172a";x.fillRect(sx,by,S,S);x.strokeStyle="#00f5d4";x.lineWidth=2;x.strokeRect(sx,by,S,S);if(px+28>sx&&px+4<sx+S&&py+S>by&&py<by+S){if(md==="c"&&grav===1&&py+S-vy<=by+10){py=by-S;vy=0;og=true;rot=Math.round(rot/90)*90;}else if(md==="c"&&grav===-1&&py-vy>=by+S-10){py=by+S;vy=0;og=true;rot=Math.round(rot/90)*90;}else die();}}
+    else if(t===3){x.fillStyle="#ffd60a";x.fillRect(sx+2,by+24,28,8);if(px+S>sx&&px<sx+S&&py+S>=by+20&&py<by+S){vy=-17.2*grav;og=false;beep(780,0.1,"sine",0.07);}}
   dm();
 </script>
 </body>
