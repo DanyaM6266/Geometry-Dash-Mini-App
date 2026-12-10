@@ -2,7 +2,7 @@ window.GD_LEVELS.push({
   id: 2,
   n: "Clubstep",
   mp3: null, // Без музыки, как ты и просил
-  d: "Demon 😈",
+  d: "Demon ★★★★",
   s: 7.9,
   c1: "#1a0000",
   c2: "#800000",
