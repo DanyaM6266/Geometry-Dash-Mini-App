@@ -54,11 +54,11 @@ window.GD_LEVELS=[];
   </div>
   <canvas id="c"></canvas>
 </div>
-<script src="stereo_madness.js"></script>
-<script src="back_on_track.js"></script>
-<script src="clubstep.js"></script>
-<script src="fingerdash.js"></script>
-<script>
+<script src="stereo_madness.js?v=2"></script>
+<script src="back_on_track.js?v=2"></script>
+<script src="clubstep.js?v=2"></script>
+<script src="fingerdash.js?v=2"></script>
+  <script>
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();if(tg.disableVerticalSwipes)tg.disableVerticalSwipes();}
 
@@ -102,16 +102,23 @@ function selSkin(id){if(!unl(SKINS[id]))return;curSkin=id;try{localStorage.setIt
 function beep(f,d){if(!snd)return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}}
 function dm(){
   const el=document.getElementById("ll");
-  if(!L.length){el.innerHTML="<b>Уровни не загружены — проверь .js файлы</b>";return;}
+  if(!L.length){el.innerHTML="<b>Уровни не загружены</b>";return;}
   el.innerHTML=L.map(x=>`<div class="lvl" onclick="go(${x.id})"><div><b>${x.n} ${(best[x.id]||0)>=100?'👑':''}</b><div style="font-size:12px;opacity:.8">Рекорд: ${best[x.id]||0}%</div></div><span class="tag">${x.d}</span></div>`).join("");
 }
-</script>
-<script>
+
 const c=document.getElementById("c"),x=c.getContext("2d");
 let cur=null,run=false,hld=false,orb=false,att=1,px=85,py=0,vy=0,rot=0,md="c",gr=1,og=false,cx=0,tr=[];
 function go(id){cur=L.find(v=>v.id===id);if(!cur)return;att=1;document.getElementById("m").style.display="none";document.getElementById("gw").style.display="block";c.width=innerWidth;c.height=innerHeight;rst();if(!run){run=true;requestAnimationFrame(lp);}}
 function exit(){run=false;if(aud)aud.pause();document.getElementById("gw").style.display="none";document.getElementById("m").style.display="flex";dm();}
-function rst(){px=85;py=c.height-142;vy=0;rot=0;md="c";gr=1;og=true;cx=0;tr=[];if(aud){aud.pause();aud=null;}if(snd&&cur.mp3){aud=new Audio(cur.mp3);if(cur.st)aud.currentTime=cur.st;aud.play().catch(()=>{});}}
+function rst(){
+  px=85;py=c.height-142;vy=0;rot=0;md="c";gr=1;og=true;cx=0;tr=[];
+  if(aud){aud.pause();aud=null;}
+  if(snd&&cur.mp3){
+    aud=new Audio(cur.mp3);
+    if(cur.st)aud.addEventListener("loadedmetadata",()=>{aud.currentTime=cur.st;},{once:true});
+    aud.play().then(()=>{if(cur.st&&aud.currentTime<cur.st)aud.currentTime=cur.st;}).catch(()=>{});
+  }
+}
 function die(){beep(100,0.2);att++;rst();}
 onpointerdown=e=>{if(e.target.tagName!=="BUTTON"){hld=true;orb=true;if(run&&md==="c"&&og){vy=-13.2*gr;og=false;beep(520,0.08);}}};
 onpointerup=()=>{hld=false;orb=false;};
@@ -139,7 +146,7 @@ function lp(){
     if(py>=G-S||py<=T)die();
   }
   if(md==="w"&&tr.length>1){x.strokeStyle=sk.c1;x.lineWidth=5;x.beginPath();tr.forEach((pt,i)=>{pt.x-=cur.s;i===0?x.moveTo(pt.x,pt.y):x.lineTo(pt.x,pt.y);});x.stroke();}
-  for(const[ox,t,oy]of cur.m){
+  for(const[ox,t,oy]of (cur.m||[])){
     const sx=ox-cx+px;if(sx<-50||sx>W+50)continue;const by=G-S-oy*S;
     if(t===1){x.fillStyle="#ff2a5f";x.beginPath();x.moveTo(sx,by+S);x.lineTo(sx+16,by+4);x.lineTo(sx+S,by+S);x.fill();if(px+25>sx+6&&px+7<sx+26&&py+28>by+10&&py+6<by+S)die();}
     else if(t===6){x.fillStyle="#ff2a5f";x.beginPath();x.moveTo(sx,by);x.lineTo(sx+16,by+28);x.lineTo(sx+S,by);x.fill();if(px+25>sx+6&&px+7<sx+26&&py+26>by&&py+4<by+22)die();}
@@ -166,3 +173,4 @@ dm();
 </script>
 </body>
 </html>
+
