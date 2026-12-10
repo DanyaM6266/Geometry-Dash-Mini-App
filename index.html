@@ -9,7 +9,7 @@
 *{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#050510;color:#fff;font-family:sans-serif;overflow:hidden;height:100vh;display:flex;flex-direction:column}
 .menu{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1;overflow-y:auto}
-.lvl{background:#0f172a;border:2px solid #00f5d4;border-radius:14px;padding:15px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.lvl{background:#0f172a;border:2px solid #00f5d4;border-radius:14px;padding:15px;display:flex;justify-content:space-between;align-items:center}
 .tag{background:#ffd60a;color:#000;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:900}
 .gw{position:relative;flex:1;display:none}
 canvas{width:100%;height:100%;display:block}
@@ -105,7 +105,8 @@ function dm(){
   if(!L.length){el.innerHTML="<b>Уровни не загружены — проверь .js файлы</b>";return;}
   el.innerHTML=L.map(x=>`<div class="lvl" onclick="go(${x.id})"><div><b>${x.n} ${(best[x.id]||0)>=100?'👑':''}</b><div style="font-size:12px;opacity:.8">Рекорд: ${best[x.id]||0}%</div></div><span class="tag">${x.d}</span></div>`).join("");
 }
-
+</script>
+<script>
 const c=document.getElementById("c"),x=c.getContext("2d");
 let cur=null,run=false,hld=false,orb=false,att=1,px=85,py=0,vy=0,rot=0,md="c",gr=1,og=false,cx=0,tr=[];
 function go(id){cur=L.find(v=>v.id===id);if(!cur)return;att=1;document.getElementById("m").style.display="none";document.getElementById("gw").style.display="block";c.width=innerWidth;c.height=innerHeight;rst();if(!run){run=true;requestAnimationFrame(lp);}}
