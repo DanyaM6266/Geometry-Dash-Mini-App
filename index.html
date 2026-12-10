@@ -25,6 +25,15 @@ canvas{width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
+  <div id="errBox" style="display:none;position:fixed;inset:0;background:#200;color:#ff8080;padding:16px;z-index:9999;font-family:monospace;font-size:13px;overflow:auto"></div>
+<script>
+window.onerror = function(msg, url, line, col) {
+  const b = document.getElementById('errBox');
+  b.style.display = 'block';
+  b.innerHTML += '<b>ОШИБКА:</b> ' + msg + '<br><b>Файл:</b> ' + url + '<br><b>Строка:</b> ' + line + ':' + col + '<hr>';
+};
+</script>
+  
 <div class="menu" id="m">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
     <h2 style="margin:0;color:#ffd60a;font-size:20px">GEOMETRY DASH</h2>
