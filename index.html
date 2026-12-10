@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>GD Original</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#050510;color:#fff;font-family:sans-serif;overflow:hidden;height:100vh;display:flex;flex-direction:column}
@@ -17,8 +17,6 @@ canvas{width:100%;height:100%;display:block}
 .hud{position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:10}
 .pb{flex:1;height:10px;background:#0008;border-radius:6px;overflow:hidden;border:1px solid #ffffff33}
 .pf{height:100%;width:0%;background:#00f5d4}
-
-/* Стили окна скинов */
 .modal{position:fixed;inset:0;background:#050510ee;display:none;flex-direction:column;padding:16px;z-index:20;overflow-y:auto}
 .sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
 .scard{background:#0f172a;border:2px solid #334155;border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;cursor:pointer}
@@ -38,7 +36,6 @@ canvas{width:100%;height:100%;display:block}
   <div id="ll" style="display:flex;flex-direction:column;gap:10px"></div>
 </div>
 
-<!-- Окно выбора скинов -->
 <div class="modal" id="sm">
   <div style="display:flex;justify-content:space-between;align-items:center">
     <h2 style="margin:0;color:#00f5d4">ГАРАЖ СКИНОВ</h2>
@@ -56,7 +53,6 @@ canvas{width:100%;height:100%;display:block}
   <canvas id="c"></canvas>
 </div>
 
-<!-- Подключаем 4 файла с уровнями -->
 <script>window.GD_LEVELS = [];</script>
 <script src="stereo_madness.js"></script>
 <script src="back_on_track.js"></script>
@@ -67,9 +63,8 @@ canvas{width:100%;height:100%;display:block}
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();if(tg.disableVerticalSwipes)tg.disableVerticalSwipes();}
 
-const L = window.GD_LEVELS.sort((a,b)=>a.id-b.id);
+const L = (window.GD_LEVELS || []).sort((a,b)=>a.id-b.id);
 
-// Конфигурация скинов: reqLvl = null (доступен сразу) или ID уровня для 100% открытия
 const SKINS = [
   { id: 0, name: "Classic", reqLvl: null, reqText: "Базовый", c1: "#ffd60a", c2: "#00f5d4", face: "classic" },
   { id: 1, name: "Stereo", reqLvl: 0, reqText: "Stereo Madness 100%", c1: "#00f5d4", c2: "#0a1931", face: "visor" },
@@ -87,8 +82,6 @@ try{
 function isUnlocked(sk){
   return sk.reqLvl === null || (best[sk.reqLvl] || 0) >= 100;
 }
-
-// Если выбранный скин вдруг заблокирован, сбрасываем на 0
 if(!isUnlocked(SKINS[curSkin] || SKINS[0])) curSkin = 0;
 
 function drawIcon(ctx, md, sk, S){
@@ -107,7 +100,6 @@ function drawIcon(ctx, md, sk, S){
       ctx.fillRect(-10,-9,7,7);ctx.fillRect(3,-9,7,7);
       ctx.fillRect(-10,3,4,5);ctx.fillRect(-2,3,4,5);ctx.fillRect(6,3,4,5);
     }else if(sk.face==="demon"){
-      // Рожки и злые глаза
       ctx.beginPath();ctx.moveTo(-14,-16);ctx.lineTo(-10,-22);ctx.lineTo(-6,-16);ctx.fill();
       ctx.beginPath();ctx.moveTo(6,-16);ctx.lineTo(10,-22);ctx.lineTo(14,-16);ctx.fill();
       ctx.beginPath();ctx.moveTo(-10,-8);ctx.lineTo(-2,-4);ctx.lineTo(-10,-2);ctx.fill();
@@ -178,7 +170,12 @@ function beep(f,d){
 }
 
 function dm(){
-  document.getElementById("ll").innerHTML=L.map(x=>{
+  const el = document.getElementById("ll");
+  if(!L.length){
+    el.innerHTML = `<div style="padding:16px;background:#330000;border:1px solid #ff2a5f;border-radius:12px">Ошибка загрузки файлов уровней (.js). Проверь названия и содержимое файлов в репозитории!</div>`;
+    return;
+  }
+  el.innerHTML=L.map(x=>{
     const done=(best[x.id]||0)>=100;
     return `<div class="lvl" onclick="go(${x.id})">
       <div><b>${x.n} ${done?'👑':''}</b><div style="font-size:12px;opacity:.8">Рекорд: ${best[x.id]||0}%</div></div>
@@ -192,6 +189,7 @@ let cur=null,run=false,hld=false,orb=false,att=1,px=85,py=0,vy=0,rot=0,md="c",gr
 
 function go(id){
   cur=L.find(lvl=>lvl.id===id);
+  if(!cur)return;
   att=1;
   document.getElementById("m").style.display="none";
   document.getElementById("gw").style.display="block";
@@ -252,11 +250,6 @@ function lp(){
   document.getElementById("pc").innerText=p+"%";
   if(p>(best[cur.id]||0)){
     best[cur.id]=p;
-    try{localStorage.setItem("gdo",JSON.stringify(best));}catch(e){}
-  }
-
-  if(md==="c"){
-  dm()
-</script>
+    </script>
 </body>
 </html>
