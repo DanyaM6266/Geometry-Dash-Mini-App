@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>GD Original</title>
-<script src="https://telegram.org"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#050510;color:#fff;font-family:sans-serif;overflow:hidden;height:100vh;display:flex;flex-direction:column}
@@ -61,27 +61,39 @@ window.GD_LEVELS=[];
   </div>
   <canvas id="c"></canvas>
 </div>
-<script src="stereo_madness.js?v=8"></script>
-<script src="back_on_track.js?v=8"></script>
-<script src="clubstep.js?v=8"></script>
-<script src="fingerdash.js?v=8"></script>
-  <script>
+<script src="stereo_madness.js?v=10"></script>
+<script src="back_on_track.js?v=10"></script>
+<script src="clubstep.js?v=10"></script>
+<script src="fingerdash.js?v=10"></script>
+<script>
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();if(tg.disableVerticalSwipes)tg.disableVerticalSwipes();}
 
 const L=window.GD_LEVELS.sort((a,b)=>a.id-b.id);
 const SKINS=[
-  {id:0,name:"Classic",req:null,txt:"Базовый",c1:"#ffd60a",c2:"#00f5d4",f:0},
-  {id:1,name:"Stereo",req:0,txt:"Stereo Madness 100%",c1:"#00f5d4",c2:"#0a1931",f:1},
-  {id:2,name:"Track",req:1,txt:"Back On Track 100%",c1:"#9d4edd",c2:"#ffd60a",f:2},
-  {id:3,name:"Demon",req:2,txt:"Clubstep 100%",c1:"#ff2a5f",c2:"#1a0000",f:3},
-  {id:4,name:"Finger",req:3,txt:"Fingerdash 100%",c1:"#ff9e00",c2:"#ff007f",f:0}
+  {id:0,name:"Classic",req:null,pMode:false,txt:"Базовый",c1:"#ffd60a",c2:"#00f5d4",f:0},
+  {id:1,name:"Stereo",req:0,pMode:false,txt:"Stereo Madness 100%",c1:"#00f5d4",c2:"#0a1931",f:1},
+  {id:2,name:"Track",req:1,pMode:false,txt:"Back On Track 100%",c1:"#9d4edd",c2:"#ffd60a",f:2},
+  {id:3,name:"Demon",req:2,pMode:false,txt:"Clubstep 100%",c1:"#ff2a5f",c2:"#1a0000",f:3},
+  {id:4,name:"Snowman ⛄",req:3,pMode:false,txt:"Fingerdash 100%",c1:"#ffffff",c2:"#d90429",f:4},
+  {id:5,name:"Frost ❄️",req:0,pMode:true,txt:"💎 Stereo Практика 100%",c1:"#00bbf9",c2:"#ffffff",f:1},
+  {id:6,name:"Emerald 💎",req:1,pMode:true,txt:"💎 Track Практика 100%",c1:"#70e000",c2:"#00291c",f:2},
+  {id:7,name:"Void 🌀",req:2,pMode:true,txt:"💎 Clubstep Практика 100%",c1:"#c77dff",c2:"#10002b",f:3},
+  {id:8,name:"Finger 🔥",req:3,pMode:true,txt:"💎 Fingerdash Практика 100%",c1:"#ff9e00",c2:"#ff007f",f:5}
 ];
 const PAL=[["#0a1931","#185adb","#00f5d4"],["#240046","#7b2cbf","#e0aaff"],["#00291c","#008055","#00f5d4"],["#330000","#9e001c","#ffccd5"]];
 
-let best={},snd=true,ac=null,bgm=null,bufs={},curSkin=0;
-try{best=JSON.parse(localStorage.getItem("gdo")||"{}");curSkin=+localStorage.getItem("gdo_s")||0;}catch(e){}
-function unl(s){return s.req===null||(best[s.req]||0)>=100;}
+let best={},pBest={},snd=true,ac=null,bgm=null,bufs={},curSkin=0;
+try{
+  best=JSON.parse(localStorage.getItem("gdo")||"{}");
+  pBest=JSON.parse(localStorage.getItem("gdo_p")||"{}");
+  curSkin=+localStorage.getItem("gdo_s")||0;
+}catch(e){}
+
+function unl(s){
+  if(s.req===null)return true;
+  return s.pMode?(pBest[s.req]||0)>=100:(best[s.req]||0)>=100;
+}
 if(!unl(SKINS[curSkin]||SKINS[0]))curSkin=0;
 
 function toggleSnd(){snd=!snd;document.getElementById("sb").innerText=snd?"🔊":"🔇";if(!snd)stopBgm();}
@@ -106,6 +118,15 @@ function drawCube(ctx,sk,S){
     ctx.beginPath();ctx.moveTo(-14,-16);ctx.lineTo(-10,-22);ctx.lineTo(-6,-16);
     ctx.moveTo(6,-16);ctx.lineTo(10,-22);ctx.lineTo(14,-16);ctx.fill();
     ctx.fillRect(-9,-7,6,5);ctx.fillRect(3,-7,6,5);ctx.fillRect(-8,4,16,4);
+  }else if(sk.f===4){
+    ctx.fillStyle="#d90429";ctx.beginPath();ctx.moveTo(-15,-16);ctx.lineTo(0,-25);ctx.lineTo(15,-16);ctx.fill();
+    ctx.fillStyle="#38b000";ctx.fillRect(-12,-19,24,3);
+    ctx.fillStyle="#ffd60a";ctx.beginPath();ctx.arc(0,-25,3,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#111";ctx.fillRect(-8,-8,4,4);ctx.fillRect(4,-8,4,4);
+    ctx.fillStyle="#ff7b00";ctx.beginPath();ctx.moveTo(0,-3);ctx.lineTo(10,-1);ctx.lineTo(0,2);ctx.fill();
+  }else if(sk.f===5){
+    ctx.fillStyle="#ffd60a";ctx.beginPath();ctx.moveTo(-12,-16);ctx.lineTo(-8,-22);ctx.lineTo(-3,-18);ctx.lineTo(0,-23);ctx.lineTo(3,-18);ctx.lineTo(8,-22);ctx.lineTo(12,-16);ctx.fill();
+    ctx.fillStyle=sk.c2;ctx.fillRect(-10,-8,7,6);ctx.fillRect(3,-8,7,6);ctx.fillRect(-8,4,16,4);
   }else{ctx.fillRect(-9,-8,6,6);ctx.fillRect(3,-8,6,6);ctx.fillRect(-9,3,18,5);}
 }
 
@@ -146,18 +167,25 @@ function drawDiamond(ctx,dx,dy){
 
 function openSkins(){
   document.getElementById("sm").style.display="flex";
-  document.getElementById("sg").innerHTML=SKINS.map(s=>`<div class="scard ${curSkin===s.id?'act':''} ${unl(s)?'':'lck'}" onclick="selSkin(${s.id})"><canvas id="sc_${s.id}" width="48" height="48"></canvas><b>${s.name}</b><div style="font-size:11px;color:${unl(s)?'#00f5d4':'#ffd60a'}">${unl(s)?(curSkin===s.id?'✓ Выбран':'Доступен'):'🔒 '+s.txt}</div></div>`).join("");
-  SKINS.forEach(s=>{const cv=document.getElementById("sc_"+s.id);if(cv){const ct=cv.getContext("2d");ct.translate(24,26);drawIcon(ct,"c",s,32,false);}});
+  document.getElementById("sg").innerHTML=SKINS.map(s=>{
+    const ok=unl(s);
+    const col=ok?'#00f5d4':(s.pMode?'#70e000':'#ffd60a');
+    return `<div class="scard ${curSkin===s.id?'act':''} ${ok?'':'lck'}" onclick="selSkin(${s.id})"><canvas id="sc_${s.id}" width="52" height="52"></canvas><b>${s.name}</b><div style="font-size:11px;color:${col}">${ok?(curSkin===s.id?'✓ Выбран':'Доступен'):'🔒 '+s.txt}</div></div>`;
+  }).join("");
+  SKINS.forEach(s=>{const cv=document.getElementById("sc_"+s.id);if(cv){const ct=cv.getContext("2d");ct.translate(26,30);drawIcon(ct,"c",s,32,false);}});
 }
 function selSkin(id){if(!unl(SKINS[id]))return;curSkin=id;try{localStorage.setItem("gdo_s",id);}catch(e){}openSkins();}
 function beep(f,d){if(!snd)return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}}
 function dm(){
   const el=document.getElementById("ll");
   if(!L.length){el.innerHTML="<b>Уровни не загружены</b>";return;}
-  el.innerHTML=L.map(x=>`<div class="lvl" onclick="go(${x.id})"><div><b>${x.n} ${(best[x.id]||0)>=100?'👑':''}</b><div style="font-size:12px;opacity:.8">Рекорд: ${best[x.id]||0}%</div></div><span class="tag">${x.d}</span></div>`).join("");
+  el.innerHTML=L.map(x=>{
+    const d1=(best[x.id]||0)>=100?'👑':'';
+    const d2=(pBest[x.id]||0)>=100?'💎':'';
+    return `<div class="lvl" onclick="go(${x.id})"><div><b>${x.n} ${d1}${d2}</b><div style="font-size:12px;opacity:.8">Обычный: ${best[x.id]||0}% • Практика: ${pBest[x.id]||0}%</div></div><span class="tag">${x.d}</span></div>`;
+  }).join("");
 }
-  </script>
-  
+</script>
 <script>
 const c=document.getElementById("c"),x=c.getContext("2d");
 let cur=null,run=false,raf=0,lastT=0,hld=false,orb=false,att=1,px=85,py=0,vy=0,rot=0,md="c",gr=1,og=false,cx=0,tr=[],bg1="",bg2="",ln="#00f5d4";
@@ -213,7 +241,11 @@ function lp(now){
   const step=cur.s*0.92*dt;cx+=step;
   if(prac){autoT+=dt;if(autoT>=150&&(og||md!=="c")){addCp(false);autoT=0;}}
   let p=Math.min(100,Math.floor(cx/cur.l*100));document.getElementById("pf").style.width=p+"%";document.getElementById("pc").innerText=p+"%";
-  if(!prac&&p>(best[cur.id]||0)){best[cur.id]=p;try{localStorage.setItem("gdo",JSON.stringify(best));}catch(e){}}
+  if(prac){
+    if(p>(pBest[cur.id]||0)){pBest[cur.id]=p;try{localStorage.setItem("gdo_p",JSON.stringify(pBest));}catch(e){}}
+  }else{
+    if(p>(best[cur.id]||0)){best[cur.id]=p;try{localStorage.setItem("gdo",JSON.stringify(best));}catch(e){}}
+  }
   if(md==="c"){
     if(hld&&og){vy=-13.2*gr;og=false;beep(520,0.08);}
     vy+=0.78*gr*dt;py+=vy*dt;
@@ -246,8 +278,16 @@ function lp(now){
     x.restore();
   }
   if(cx>=cur.l){
-    if(prac){alert("💎 Практика завершена на 100%!");}
-    else{best[cur.id]=100;try{localStorage.setItem("gdo",JSON.stringify(best));}catch(e){}alert("🎉 100%!");}
+    const unlocked=SKINS.find(s=>s.req===cur.id&&s.pMode===prac);
+    if(prac){
+      const wasDone=(pBest[cur.id]||0)>=100;
+      pBest[cur.id]=100;try{localStorage.setItem("gdo_p",JSON.stringify(pBest));}catch(e){}
+      alert(!wasDone&&unlocked?`💎 Практика 100%!\n🎨 Открыт скин за практику: «${unlocked.name}»!`:"💎 Практика завершена на 100%!");
+    }else{
+      const wasDone=(best[cur.id]||0)>=100;
+      best[cur.id]=100;try{localStorage.setItem("gdo",JSON.stringify(best));}catch(e){}
+      alert(!wasDone&&unlocked?`🎉 Уровень пройден на 100%!\n🎨 Открыт новый скин: «${unlocked.name}»!`:"🎉 100%!");
+    }
     exit();return;
   }
   x.save();x.translate(px+16,py+16);x.rotate(rot*Math.PI/180);drawIcon(x,md,sk,S,hld);x.restore();
