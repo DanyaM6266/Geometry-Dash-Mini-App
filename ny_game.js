@@ -238,3 +238,28 @@ function lp(now) {
     const bx = W - 95, rage = cx > 3800, by = (T + G) / 2 + Math.sin(now * (rage ? 0.0055 : 0.0035)) * ((G - T) * 0.34), hp = Math.max(0, Math.ceil(100 - ((cx - 1850) / (cur.l - 2000)) * 100));
     x.fillStyle = "#000a"; x.fillRect(W / 2 - 90, T + 10, 180, 12); x.fillStyle = rage ? "#ff2a5f" : "#ffd60a"; x.fillRect(W / 2 - 88, T + 12, 176 * (hp / 100), 8);
     x.fillStyle = "#fff"; x.font = "bold 11px sans-serif"; x.fillText("❄️ БОСС: " + hp + "%", W / 2 - 88, T + 34);
+    x.save(); x.translate(bx, by); x.shadowColor = rage ? "#ff2a5f" : "#00f5d4"; x.shadowBlur = 20;
+    x.fillStyle = rage ? "#9e001c" : "#0f172a"; x.strokeStyle = rage ? "#ff2a5f" : "#00f5d4"; x.lineWidth = 3;
+    x.beginPath(); x.arc(0, 0, 34, 0, Math.PI * 2); x.fill(); x.stroke();
+    x.fillStyle = "#ffd60a"; x.beginPath(); x.moveTo(-22, -24); x.lineTo(-36, -46); x.lineTo(-8, -32);
+    x.moveTo(22, -24); x.lineTo(36, -46); x.lineTo(8, -32); x.fill();
+    x.fillStyle = rage ? "#ffd60a" : "#ff2a5f"; x.fillRect(-16, -8, 10, 7); x.fillRect(6, -8, 10, 7); x.restore();
+    const shotStep = rage ? 210 : 290, firstShot = Math.ceil(1950 / shotStep) * shotStep;
+    for (let sxW = firstShot; sxW < cur.l - 250; sxW += shotStep) {
+      const d = cx - sxW; if (d < 0) continue; const projX = bx - d * 1.45; if (projX < -30 || projX > W + 30) continue;
+      const shotY = (T + G) / 2 + Math.sin(sxW * 0.015) * ((G - T) * 0.34);
+      x.save(); x.shadowColor = "#ff2a5f"; x.shadowBlur = 12; x.fillStyle = "#ff2a5f"; x.beginPath(); x.arc(projX, shotY, 10, 0, Math.PI * 2); x.fill();
+      x.fillStyle = "#ffd60a"; x.beginPath(); x.arc(projX, shotY, 5, 0, Math.PI * 2); x.fill(); x.restore();
+      if (Math.hypot((px + 16) - projX, (py + 16) - shotY) < 20) die();
+    }
+  }
+  if (cx >= cur.l) {
+    stopBgm();
+    if (prac) { Reflect.set(pBest, cur.id, 100); try { localStorage.setItem("gdo_p", JSON.stringify(pBest)); } catch (e) {} alert("💎 Практика 100%!"); }
+    else { Reflect.set(best, cur.id, 100); try { localStorage.setItem("gdo", JSON.stringify(best)); } catch (e) {} alert(cur.boss ? "🎉 БОСС ПОВЕРЖЕН! Ты спас Новый год! 🎄" : "🎉 100%!"); }
+    exit(); return;
+  }
+  x.save(); x.translate(px + 16, py + 16); x.rotate(rot * Math.PI / 180); drawIcon(x, md, sk, S, hld); x.restore();
+  raf = requestAnimationFrame(lp);
+}
+dm();
