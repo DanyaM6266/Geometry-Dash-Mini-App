@@ -395,13 +395,38 @@ function openOnline(){
   document.getElementById("om").style.display="flex";
   const list = document.getElementById("onlineList");
   if(!communityLevels.length){
-    list.innerHTML = `<div style="opacity:.7;text-align:center;padding:30px">Пока никто не опубликовал уровни. Создайте первый!</div>`;
+    list.innerHTML = '<div style="opacity:.7;text-align:center;padding:30px">Пока никто не опубликовал уровни. Создайте первый!</div>';
     return;
   }
-  list.innerHTML = communityLevels.map(x => `
-    <div class="lvl" onclick="playCustom('${x.id}')">
-      <div>
-        <b>${esc(x.name)}</b>
+  list.innerHTML = communityLevels.map(x =>
+    '<div class="lvl" onclick="playCustom(\'' + x.id + '\')">' +
+      '<div>' +
+        '<b>' + esc(x.name) + '</b>' +
+        '<div style="font-size:12px;opacity:.8">Автор: ' + esc(x.author) + ' • Пройдено: ' + (best[x.id]||0) + '%</div>' +
+      '</div>' +
+      '<span class="tag">' + esc(x.diff || 'USER') + '</span>' +
+    '</div>'
+  ).join("");
+}
+
+function playCustom(id){
+  const item = communityLevels.find(x => String(x.id) === String(id));
+  if(!item) return;
+  document.getElementById("om").style.display="none";
+  const pal = PAL[item.theme || 0] || PAL[0];
+  startLevelObj({
+    id: item.id,
+    n: item.name,
+    d: item.diff || "USER",
+    s: 6.5,
+    l: item.length || 3200,
+    c1: pal[0],
+    c2: pal[1],
+    m: item.map || []
+  }, false);
+}
+
+function esc(s){return String(s||"").replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));}
 // ==========================================
 // ОТРИСОВКА ИГРОВЫХ ОБЪЕКТОВ
 // ==========================================
