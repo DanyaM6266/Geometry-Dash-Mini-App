@@ -643,9 +643,6 @@ function openSkins(){
   }).join("");
   SKINS.forEach(s=>{const cv=document.getElementById("sc_"+s.id);if(cv){const ct=cv.getContext("2d");ct.translate(26,30);drawIcon(ct,"c",s,32,false);}});
 }
-
-    return `<div class="scard ${curSkin===s.id?'act':''} ${ok?'':'lck'}"
-    return `<div class="scard ${curSkin===s.id?'act':''} ${ok?'':'lck'}" onclick="selSkin(${s.id})"><canvas id="sc_${s.id}" width="5
 function selSkin(id){if(!unl(SKINS[id]))return;curSkin=id;try{localStorage.setItem("gdo_s",id);}catch(e){}openSkins();}
 function beep(f,d){if(!snd)return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}}
 function dm(){
@@ -655,7 +652,7 @@ function dm(){
   el.innerHTML=L.map(x=>{
     const d1=(best[x.id]||0)>=100?'👑':'';
     const d2=(pBest[x.id]||0)>=100?'💎':'';
-    return `<div class="lvl" onclick="go(${x.id})"><div><b>${x.n} ${d1}${d2}</b><div style="font-size:12px;opacity:.8">Обычный: ${best[x.id]||0}% • Практика: ${pBest[x.id]||0}%</div></div><span class="tag">${x.d}</span></div>`;
+    return '<div class="lvl" onclick="go('+x.id+')"><div><b>'+x.n+' '+d1+d2+'</b><div style="font-size:12px;opacity:.8">Обычный: '+(best[x.id]||0)+'% • Практика: '+(pBest[x.id]||0)+'%</div></div><span class="tag">'+x.d+'</span></div>';
   }).join("");
 }
 
