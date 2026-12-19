@@ -510,9 +510,10 @@ function openEditor(initialMap){
   document.getElementById("ed").style.display="flex";
   ec.width=ec.parentElement.clientWidth;
   ec.height=ec.parentElement.clientHeight;
-  document.getElementById("edTools").innerHTML=ED_ITEMS.map(it=>
-    `<div class="tool ${edTool===it.t?'act':''}" onclick="selEdTool(${it.t})"><div style="font-size:18px">${it.icon}</div>${it.name}</div>`
+   document.getElementById("edTools").innerHTML = ED_ITEMS.map(it =>
+    '<div class="tool ' + (edTool === it.t ? 'act' : '') + '" onclick="selEdTool(' + it.t + ')"><div style="font-size:18px">' + it.icon + '</div>' + it.name + '</div>'
   ).join("");
+  
   drawEd();
 }
 function closeEditor(){
