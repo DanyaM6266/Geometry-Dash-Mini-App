@@ -100,7 +100,8 @@ canvas{width:100%;height:100%;display:block}
   </div>
   <canvas id="c"></canvas>
 </div>
-<script>
+<script src="fingerdash.js"></script>
+  <script>
 const SB_URL = "https://mifxgmphcutavorjvmxt.supabase.co";
 const SB_KEY = "sb_publishable_0Db21wq1GHwtmldW6p5sVQ_YL9q1wsI";
 const sbClient = (window.supabase && SB_URL.startsWith("http")) ? window.supabase.createClient(SB_URL, SB_KEY) : null;
@@ -117,6 +118,12 @@ const BASE_LEVELS = Array.of(
   {
     id: 2, n: "3. Clubstep", d: "DEMON", s: 7.3, l: 3400, c1: "#2b0909", c2: "#800f2f",
     m: Array.of(Array.of(352,1,0),Array.of(384,1,0),Array.of(544,7,1),Array.of(672,13,0),Array.of(832,10,0),Array.of(1024,6,8),Array.of(1056,6,8),Array.of(1216,11,0),Array.of(1376,4,0),Array.of(1568,13,1),Array.of(1568,13,6),Array.of(1792,13,2),Array.of(1792,13,7),Array.of(2016,8,0),Array.of(2208,2,0),Array.of(2208,2,1),Array.of(2400,2,5),Array.of(2400,2,6),Array.of(2624,5,0),Array.of(2816,3,0),Array.of(2944,7,3),Array.of(3136,1,0),Array.of(3168,1,0))
+  }
+
+  ,
+  {
+    id: 3, n: "4. Fingerdash", d: "INSANE", s: 7.6, l: 3800, c1: "#1a002b", c2: "#4a004e",
+    m: Array.of(Array.of(352,1,0),Array.of(384,1,0),Array.of(544,3,0),Array.of(672,7,3),Array.of(832,2,4),Array.of(1024,8,0),Array.of(1216,2,0),Array.of(1216,2,1),Array.of(1376,2,5),Array.of(1376,2,6),Array.of(1536,13,3),Array.of(1728,5,0),Array.of(1920,13,1),Array.of(2112,7,1),Array.of(2272,7,2),Array.of(2432,2,3),Array.of(2624,10,0),Array.of(2816,6,8),Array.of(3008,11,0),Array.of(3200,1,0),Array.of(3232,1,0),Array.of(3424,4,0),Array.of(3584,13,2),Array.of(3680,5,0))
   }
 );
 
