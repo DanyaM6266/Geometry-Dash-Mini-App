@@ -134,9 +134,9 @@ if(tg){tg.ready();tg.expand();if(tg.disableVerticalSwipes)tg.disableVerticalSwip
 // ==========================================
 // 129-я СТРОКА: ВПИШИТЕ СВОЙ ID И КЛЮЧИ БАЗЫ
 // ==========================================
-const ADMIN_ID = 123456789; // <-- ВАШ TELEGRAM ID (узнать в @userinfobot)
-const SB_URL = "";          // <-- Project URL из Supabase
-const SB_KEY = "";          // <-- anon public key из Supabase
+const ADMIN_ID = 9269448952; // <-- ВАШ TELEGRAM ID (узнать в @userinfobot)
+const SB_URL = "https://mifxgmphcutavorjvmxt.supabase.co";          // <-- Project URL из Supabase
+const SB_KEY = "sb_publishable_0Db21wq1GHwtmldW6p5sVQ_YL9q1wsI";          // <-- anon public key из Supabase
 
 const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {id: ADMIN_ID, first_name: "Создатель"};
 const isAdmin = Number(tgUser.id) === Number(ADMIN_ID);
