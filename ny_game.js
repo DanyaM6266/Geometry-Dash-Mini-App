@@ -231,7 +231,7 @@ function openSkins() {
   document.getElementById("sm").style.display = "flex";
   document.getElementById("sg").innerHTML = SKINS.map(s => {
     const ok = unl(s), col = ok ? '#00f5d4' : '#ffd60a';
-    return '<div class="scard ' + (curSkin === s.id ? 'act ' : '') + (ok ? '' : 'lck') + '" onclick="selSkin(' + s.id + ')"><canvas id="sc_' + s.id + '" width="52" height="52"></canvas><b>' + s.name + '</b><span style="font-size:11px;color:' + col + '">' + (ok ? (curSkin === s.id ? '✓ Выбран' : 'Доступен') : '🔒 ' + s.txt) + '</span></div>';
+    return '<div class="scard ' + (curSkin === s.id ? 'act ' : '') + (ok ? '' : 'lck') + '" onclick="selSkin(' + s.id + ')"><canvas id="sc_' + s.id + '" width="52" height="52"></canvas><b>' + s.name + '</b><div style="font-size:11px;color:' + col + '">' + (ok ? (curSkin === s.id ? '✓ Выбран' : 'Доступен') : '🔒 ' + s.txt) + '</div></div>';
   }).join("");
   SKINS.forEach(s => { const cv = document.getElementById("sc_" + s.id); if (cv) { const ct = cv.getContext("2d"); ct.translate(26, 30); drawIcon(ct, "c", s, 32, false); } });
 }
