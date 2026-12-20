@@ -284,10 +284,9 @@ function go(id) {
           if (Math.hypot((px + 16) - projX, (py + 16) - shotY) < 20) die();
         }
       }
-    }
-  }
-
-  if (cx >= cur.l) {
+   }
+  
+if (cx >= cur.l) {
     stopBgm();
     if (prac) { Reflect.set(pBest, cur.id, 100); try { localStorage.setItem("gdo_p", JSON.stringify(pBest)); } catch (e) {} alert("💎 Практика 100%!"); }
     else { Reflect.set(best, cur.id, 100); try { localStorage.setItem("gdo", JSON.stringify(best)); } catch (e) {} alert(cur.boss ? "Thanks for playing Geometry Dash New Year! You saved winter holiday! 🎄" : "🎉 100%!"); }
