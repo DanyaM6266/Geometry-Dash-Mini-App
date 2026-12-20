@@ -273,3 +273,27 @@ function go(id) {
   document.getElementById("m").style.display = "none"; document.getElementById("gw").style.display = "block";
   c.width = innerWidth; c.height = innerHeight; rst(true); run = true; raf = requestAnimationFrame(lp);
 }
+        if (isSawShot) {
+          drawSaw(x, projX - 16, shotY - 16, 32, now * 0.015);
+          if (Math.hypot((px + 16) - projX, (py + 16) - shotY) < 22) die();
+        } else {
+          x.save(); x.shadowColor = "#ff2a5f"; x.shadowBlur = 12; x.fillStyle = "#ff2a5f";
+          x.beginPath(); x.arc(projX, shotY, 10, 0, Math.PI * 2); x.fill();
+          x.fillStyle = "#ffd60a"; x.beginPath(); x.arc(projX, shotY, 5, 0, Math.PI * 2); x.fill();
+          x.restore();
+          if (Math.hypot((px + 16) - projX, (py + 16) - shotY) < 20) die();
+        }
+      }
+    }
+  }
+
+  if (cx >= cur.l) {
+    stopBgm();
+    if (prac) { Reflect.set(pBest, cur.id, 100); try { localStorage.setItem("gdo_p", JSON.stringify(pBest)); } catch (e) {} alert("💎 Практика 100%!"); }
+    else { Reflect.set(best, cur.id, 100); try { localStorage.setItem("gdo", JSON.stringify(best)); } catch (e) {} alert(cur.boss ? "Thanks for playing Geometry Dash New Year! You saved winter holiday! 🎄" : "🎉 100%!"); }
+    exit(); return;
+  }
+  x.save(); x.translate(px + 16, py + 16); x.rotate(rot * Math.PI / 180); drawIcon(x, md, sk, S, hld); x.restore();
+  raf = requestAnimationFrame(lp);
+}
+dm();
