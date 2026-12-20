@@ -465,7 +465,7 @@ function dm() {
       '<div><b>' + x.n + ' ' + d1 + d2 + '</b><div style="font-size:12px;opacity:.85;margin-top:4px">' + sub + '</div></div>' +
       '<span class="tag">' + (locked ? '🔒 5 LVL' : x.d) + '</span></div>';
   }).join("");
-
+}
 dm()
 }
 dm();
