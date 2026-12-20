@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Geometry Party</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{background:#090514;color:#fff;font-family:sans-serif;overflow:hidden;height:100vh;display:flex;flex-direction:column}
+.menu{padding:16px;display:flex;flex-direction:column;gap:14px;flex:1;overflow-y:auto;background:radial-gradient(circle at top,#3b0764,#090514)}
+.card{background:#111827;border:2px solid #ffd60a;border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:10px}
+.phase-row{display:flex;justify-content:space-between;padding:8px 12px;background:#1e293b;border-radius:10px;font-size:13px;font-weight:bold}
+.btn{padding:15px;border-radius:14px;border:2px solid #fff;background:linear-gradient(90deg,#ffd60a,#ff2a5f);color:#000;font-weight:900;font-size:16px;cursor:pointer}
+.phone-box{background:#020617;border:3px solid #38bdf8;border-radius:26px;padding:12px;box-shadow:0 0 22px #0284c766;display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.notch{width:100px;height:12px;background:#1e293b;border-radius:0 0 10px 10px;margin:-12px auto 4px}
+.sec-lvl{background:#0f172a;border:1px solid #38bdf8;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:13px}
+.sec-lvl.bug{border-color:#ff0055;background:#2a0412}
+.gw{position:relative;flex:1;display:none}
+canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:10}
+.pb{flex:1;height:10px;background:#0008;border-radius:6px;overflow:hidden}
+.pf{height:100%;width:0%;background:#ffd60a}
+</style>
+</head>
+<body>
+
+<div class="menu" id="m">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2 style="color:#ffd60a;font-size:19px">GEOMETRY PARTY 😈</h2>
+    <button onclick="location.href='newyear.html'" style="background:#1e293b;border:1px solid #00f5d4;color:#00f5d4;padding:6px 10px;border-radius:8px;font-size:12px">← Назад</button>
+  </div>
+
+  <div class="card">
+    <b style="color:#00f5d4">Основная часть • 3 Босса • Автосохранения 💎</b>
+    <div class="phase-row"><span>1. Easy Party 😀 (Босс 1)</span><span id="p1st">Босс 1</span></div>
+    <div class="phase-row"><span>2. It's A Party? 😐 (Босс 2)</span><span id="p2st">Босс 2</span></div>
+    <div class="phase-row"><span>3. No A Party! 😡 (Босс 3)</span><span id="p3st">Босс 3</span></div>
+    <button class="btn" onclick="startParty(false)">▶ ИГРАТЬ (С СОХРАНЕНИЯ)</button>
+    <button onclick="startParty(true)" style="background:#1e293b;border:1px solid #94a3b8;color:#94a3b8;padding:9px;border-radius:10px;font-size:12px">🔄 Начать заново с 0%</button>
+  </div>
+
+  <div class="phone-box" id="phoneBox">
+    <div class="notch"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b style="color:#38bdf8;font-size:14px">📱 CYBER PHONE EDITION</b>
+      <span id="phoneStatus" style="font-size:11px;color:#ff2a5f;font-weight:bold">🔒 Закрыто</span>
+    </div>
+    <div id="phoneLockedMsg" style="font-size:12px;opacity:.8;text-align:center;padding:12px">
+      Пройди основную часть (все 3 Босса), чтобы разблокировать секретный телефон с 10 уровнями!
+    </div>
+    <div id="secList" style="display:none;flex-direction:column;gap:7px"></div>
+  </div>
+</div>
+
+<div class="gw" id="gw">
+  <div class="hud">
+    <button onclick="exitGame()" style="background:#0009;border:1px solid #fff;color:#fff;padding:5px 10px;border-radius:8px">⏸</button>
+    <div class="pb"><div class="pf" id="pf"></div></div>
+    <b id="pc">0%</b>
+  </div>
+  <canvas id="c"></canvas>
+</div>
+
+<script src="party.js?v=1"></script>
+</body>
+</html>
