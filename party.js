@@ -17,7 +17,7 @@ const SEC_LEVELS = Array.of(
   { id: "s8", n: "8. Partyholiday 😡", s: 7.8, l: 3800, m: Array.of(Array.of(384,1,0),Array.of(416,1,0),Array.of(720,2,0),Array.of(720,2,1),Array.of(1080,8,0),Array.of(1500,2,0),Array.of(1500,2,8),Array.of(1950,13,4),Array.of(2400,5,0),Array.of(2850,3,0),Array.of(3500,1,0)) },
   { id: "s9", n: "9. Not, Bro. 😡", s: 8.0, l: 4000, m: Array.of(Array.of(384,1,0),Array.of(416,1,0),Array.of(750,13,1),Array.of(1100,10,0),Array.of(1450,6,9),Array.of(1482,6,9),Array.of(1850,11,0),Array.of(2250,4,0),Array.of(2700,13,2),Array.of(2700,13,7),Array.of(3150,5,0),Array.of(3650,1,0),Array.of(3682,1,0)) },
   {
-    id: "s10", n: "10. Electrobug 🤬 ⚡", s: 8.3, l: 4800, bug: true,
+    id: "s10", n: "10. Electrobug 🤬 ", s: 8.3, l: 4800, bug: true,
     m: Array.of(Array.of(400,1,0),Array.of(432,1,0),Array.of(750,4,0),Array.of(1150,13,2),Array.of(1550,13,7),Array.of(1950,8,0),Array.of(2350,2,0),Array.of(2350,2,8),Array.of(2800,13,4),Array.of(3250,5,0),Array.of(3650,1,0),Array.of(3682,1,0),Array.of(4100,3,0),Array.of(4500,1,0))
   }
 );
@@ -35,6 +35,49 @@ const PARTY_MAP = Array.of(
   Array.of(9650,2,0),Array.of(9650,2,1),Array.of(9650,2,7),Array.of(9650,2,8),Array.of(9650,2,9),
   Array.of(10200,13,5),Array.of(10700,5,0)
 );
+
+const c = document.getElementById("c"), x = c.getContext("2d");
+let mode = "party", secLvl = null, run = false, raf = 0, lastT = 0, hld = false;
+let px = 85, py = 0, vy = 0, rot = 0, md = "c", gr = 1, og = true, cx = 0, shots = new Array(), hits = 0, banner = "";
+
+window.startParty = function(resetAll) {
+  if (resetAll) {
+    savedCp = 0;
+    localStorage.setItem("party_cp", "0");
+  }
+  mode = "party";
+  secLvl = null;
+  document.getElementById("m").style.display = "none";
+  document.getElementById("gw").style.display = "block";
+  c.width = innerWidth;
+  c.height = innerHeight;
+  respawn();
+  run = true;
+  lastT = 0;
+  raf = requestAnimationFrame(lp);
+};
+
+window.startSec = function(id) {
+  secLvl = SEC_LEVELS.find(v => v.id === id);
+  if (!secLvl) return;
+  mode = "sec";
+  document.getElementById("m").style.display = "none";
+  document.getElementById("gw").style.display = "block";
+  c.width = innerWidth;
+  c.height = innerHeight;
+  respawn();
+  run = true;
+  lastT = 0;
+  raf = requestAnimationFrame(lp);
+};
+
+window.exitGame = function() {
+  run = false;
+  cancelAnimationFrame(raf);
+  document.getElementById("gw").style.display = "none";
+  document.getElementById("m").style.display = "flex";
+  updMenu();
+};
 
 function updMenu() {
   const b1 = (Reflect.get(best, "party_1") || 0) >= 100;
@@ -67,49 +110,6 @@ function updMenu() {
   }
 }
 updMenu();
-const c = document.getElementById("c"), x = c.getContext("2d");
-let mode = "party", secLvl = null, run = false, raf = 0, lastT = 0, hld = false;
-let px = 85, py = 0, vy = 0, rot = 0, md = "c", gr = 1, og = true, cx = 0, shots = new Array(), hits = 0, banner = "";
-
-function startParty(resetAll) {
-  if (resetAll) {
-    savedCp = 0;
-    localStorage.setItem("party_cp", "0");
-  }
-  mode = "party";
-  secLvl = null;
-  document.getElementById("m").style.display = "none";
-  document.getElementById("gw").style.display = "block";
-  c.width = innerWidth;
-  c.height = innerHeight;
-  respawn();
-  run = true;
-  lastT = 0;
-  raf = requestAnimationFrame(lp);
-}
-
-function startSec(id) {
-  secLvl = SEC_LEVELS.find(v => v.id === id);
-  if (!secLvl) return;
-  mode = "sec";
-  document.getElementById("m").style.display = "none";
-  document.getElementById("gw").style.display = "block";
-  c.width = innerWidth;
-  c.height = innerHeight;
-  respawn();
-  run = true;
-  lastT = 0;
-  raf = requestAnimationFrame(lp);
-}
-
-function exitGame() {
-  run = false;
-  cancelAnimationFrame(raf);
-  document.getElementById("gw").style.display = "none";
-  document.getElementById("m").style.display = "flex";
-  updMenu();
-}
-
 function respawn() {
   cx = mode === "party" ? savedCp : 0;
   py = c.height - 142;
@@ -208,26 +208,12 @@ function lp(now) {
   x.textAlign = "left";
 
   if (md === "c") {
-    if (hld && og) {
-      vy = -13.2 * gr;
-      og = false;
-    }
+    if (hld && og) { vy = -13.2 * gr; og = false; }
     vy += 0.78 * gr * dt;
     py += vy * dt;
-    if (gr === 1 && py >= G - S) {
-      py = G - S;
-      vy = 0;
-      og = true;
-      rot = Math.round(rot / 90) * 90;
-    } else if (gr === -1 && py <= T) {
-      py = T;
-      vy = 0;
-      og = true;
-      rot = Math.round(rot / 90) * 90;
-    } else {
-      og = false;
-      rot += 6 * gr * dt;
-    }
+    if (gr === 1 && py >= G - S) { py = G - S; vy = 0; og = true; rot = Math.round(rot / 90) * 90; }
+    else if (gr === -1 && py <= T) { py = T; vy = 0; og = true; rot = Math.round(rot / 90) * 90; }
+    else { og = false; rot += 6 * gr * dt; }
   } else if (md === "s") {
     vy += (hld ? -0.68 : 0.58) * dt;
     vy = Math.max(-8, Math.min(8, vy));
@@ -256,52 +242,29 @@ function lp(now) {
     const by = G - S - oy * S;
 
     if (t === 1) {
-      x.fillStyle = "#ff2a5f";
-      x.beginPath();
-      x.moveTo(sx, by + S);
-      x.lineTo(sx + 16, by + 4);
-      x.lineTo(sx + S, by + S);
-      x.fill();
+      x.fillStyle = "#ff2a5f"; x.beginPath(); x.moveTo(sx, by + S); x.lineTo(sx + 16, by + 4); x.lineTo(sx + S, by + S); x.fill();
       if (px + 25 > sx + 6 && px + 7 < sx + 26 && py + 28 > by + 10 && py + 6 < by + S) respawn();
     } else if (t === 6) {
-      x.fillStyle = "#ff2a5f";
-      x.beginPath();
-      x.moveTo(sx, by);
-      x.lineTo(sx + 16, by + 28);
-      x.lineTo(sx + S, by);
-      x.fill();
+      x.fillStyle = "#ff2a5f"; x.beginPath(); x.moveTo(sx, by); x.lineTo(sx + 16, by + 28); x.lineTo(sx + S, by); x.fill();
       if (px + 25 > sx + 6 && px + 7 < sx + 26 && py + 26 > by && py + 4 < by + 22) respawn();
     } else if (t === 13) {
-      x.fillStyle = "#ff2a5f";
-      x.beginPath();
-      x.arc(sx + 16, by + 16, 16, 0, Math.PI * 2);
-      x.fill();
+      x.fillStyle = "#ff2a5f"; x.beginPath(); x.arc(sx + 16, by + 16, 16, 0, Math.PI * 2); x.fill();
       if (Math.hypot((px + 16) - (sx + 16), (py + 16) - (by + 16)) < 25) respawn();
     } else if (t === 2) {
-      x.fillStyle = "#0f172a";
-      x.fillRect(sx, by, S, S);
-      x.strokeStyle = "#00f5d4";
-      x.strokeRect(sx, by, S, S);
+      x.fillStyle = "#0f172a"; x.fillRect(sx, by, S, S); x.strokeStyle = "#00f5d4"; x.strokeRect(sx, by, S, S);
       if (px + 28 > sx && px + 4 < sx + S && py + S > by && py < by + S) {
         if ((md === "c" || md === "u") && gr === 1 && py + S - vy * dt <= by + 10) { py = by - S; vy = 0; og = true; }
         else if ((md === "c" || md === "u") && gr === -1 && py - vy * dt >= by + S - 10) { py = by + S; vy = 0; og = true; }
         else respawn();
       }
     } else if (t === 3) {
-      x.fillStyle = "#ffd60a";
-      x.fillRect(sx + 2, by + 24, 28, 8);
+      x.fillStyle = "#ffd60a"; x.fillRect(sx + 2, by + 24, 28, 8);
       if (px + S > sx && px < sx + S && py + S >= by + 20) { vy = -17 * gr; og = false; }
     } else if (t === 4 || t === 5 || t === 8 || t === 10 || t === 11 || t === 12) {
-      x.strokeStyle = "#00f5d4";
-      x.lineWidth = 4;
-      x.strokeRect(sx + 6, T + 10, 20, G - T - 20);
+      x.strokeStyle = "#00f5d4"; x.lineWidth = 4; x.strokeRect(sx + 6, T + 10, 20, G - T - 20);
       if (px + S > sx + 6 && px < sx + 26) {
-        if (t === 4) md = "s";
-        else if (t === 5) md = "c";
-        else if (t === 8) md = "w";
-        else if (t === 12) md = "u";
-        else if (t === 10) gr = -1;
-        else if (t === 11) gr = 1;
+        if (t === 4) md = "s"; else if (t === 5) md = "c"; else if (t === 8) md = "w"; else if (t === 12) md = "u";
+        else if (t === 10) gr = -1; else if (t === 11) gr = 1;
       }
     }
   }
@@ -313,19 +276,12 @@ function lp(now) {
       const by = (T + G) / 2 + Math.sin(now * (0.003 + phase * 0.0015)) * ((G - T) * 0.34);
       const emo = phase === 1 ? "😀" : (phase === 2 ? "😐" : "😡");
       x.fillStyle = phase === 1 ? "#ffd60a" : (phase === 2 ? "#a855f7" : "#ff2a5f");
-      x.beginPath();
-      x.arc(bx, by, 34, 0, Math.PI * 2);
-      x.fill();
-      x.font = "32px sans-serif";
-      x.textAlign = "center";
-      x.fillText(emo, bx, by + 11);
-      x.textAlign = "left";
+      x.beginPath(); x.arc(bx, by, 34, 0, Math.PI * 2); x.fill();
+      x.font = "32px sans-serif"; x.textAlign = "center"; x.fillText(emo, bx, by + 11); x.textAlign = "left";
 
       for (let si = shots.length - 1; si >= 0; si--) {
-        const sh = shots.at(si);
-        sh.x += 16 * dt;
-        x.fillStyle = "#00f5d4";
-        x.fillRect(sh.x - 10, sh.y - 3, 20, 6);
+        const sh = shots.at(si); sh.x += 16 * dt;
+        x.fillStyle = "#00f5d4"; x.fillRect(sh.x - 10, sh.y - 3, 20, 6);
         if (Math.hypot(sh.x - bx, sh.y - by) < 40) { hits++; shots.splice(si, 1); }
         else if (sh.x > W) shots.splice(si, 1);
       }
@@ -333,15 +289,12 @@ function lp(now) {
       const stepProj = phase === 1 ? 300 : (phase === 2 ? 240 : 195);
       const startW = phase === 1 ? 1300 : (phase === 2 ? 4600 : 8300);
       for (let sw = startW; sw < startW + 2100; sw += stepProj) {
-        const d = cx - sw;
-        if (d < 0) continue;
+        const d = cx - sw; if (d < 0) continue;
         const projX = bx - d * (1.4 + phase * 0.15);
         if (projX < -30 || projX > W) continue;
         const projY = (T + G) / 2 + Math.sin(sw * 0.015) * ((G - T) * 0.34);
         x.fillStyle = phase === 3 ? "#ff0055" : "#ffd60a";
-        x.beginPath();
-        x.arc(projX, projY, phase === 3 ? 13 : 9, 0, Math.PI * 2);
-        x.fill();
+        x.beginPath(); x.arc(projX, projY, phase === 3 ? 13 : 9, 0, Math.PI * 2); x.fill();
         if (Math.hypot((px + 16) - projX, (py + 16) - projY) < 20) respawn();
       }
     }
@@ -356,23 +309,35 @@ function lp(now) {
       const y2 = fromTop ? (T + (G - T) * 0.56) : G;
 
       if (!active) {
-        x.strokeStyle = "rgba(255, 214, 10, 0.35)";
-        x.lineWidth = 2;
-        x.beginPath();
-        x.moveTo(lx, y1);
-        x.lineTo(lx, y2);
-        x.stroke();
+        x.strokeStyle = "rgba(255, 214, 10, 0.35)"; x.lineWidth = 2;
+        x.beginPath(); x.moveTo(lx, y1); x.lineTo(lx, y2); x.stroke();
       } else {
-        x.save();
-        x.shadowColor = "#00f5d4";
-        x.shadowBlur = 16;
-        x.strokeStyle = "#00f5d4";
-        x.lineWidth = 5;
-        x.beginPath();
-        x.moveTo(lx, y1);
-        for (let zy = y1 + 18; zy < y2; zy += 18) {
-          x.lineTo(lx + (Math.random() - 0.5) * 16, zy);
-        }
-        x.lineTo(lx, y2);
-        x.stroke();
-        x.restore();
+        x.save(); x.shadowColor = "#00f5d4"; x.shadowBlur = 16; x.strokeStyle = "#00f5d4"; x.lineWidth = 5;
+        x.beginPath(); x.moveTo(lx, y1);
+        for (let zy = y1 + 18; zy < y2; zy += 18) x.lineTo(lx + (Math.random() - 0.5) * 16, zy);
+        x.lineTo(lx, y2); x.stroke(); x.restore();
+        if (Math.abs((px + 16) - lx) < 15 && py + S > y1 && py < y2) respawn();
+      }
+    }
+  }
+
+  if (cx >= totalLen) {
+    if (isParty) {
+      Reflect.set(best, "party_3", 100);
+      localStorage.setItem("gdo", JSON.stringify(best));
+      localStorage.setItem("party_cp", "0");
+      alert("👑 ВСЕ 3 БОССА ПОВЕРЖЕНЫ! (3/3) Cyber Phone разблокирован снизу!");
+    } else {
+      Reflect.set(sBest, secLvl.id, 100);
+      localStorage.setItem("gdo_sec", JSON.stringify(sBest));
+      alert(secLvl.bug ? "🤬 ELECTROBUG ПОВЕРЖЕН! ТЫ ПРОШЁЛ ВСЕ СЕКРЕТНЫЕ УРОВНИ!" : "⚡ Уровень пройден на 100%!");
+    }
+    exitGame();
+    return;
+  }
+
+  x.save(); x.translate(px + 16, py + 16); x.rotate(rot * Math.PI / 180);
+  x.fillStyle = isParty ? "#ffd60a" : (secLvl.bug ? "#ff0055" : "#38bdf8");
+  x.fillRect(-16, -16, S, S); x.restore();
+  raf = requestAnimationFrame(lp);
+}
