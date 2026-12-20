@@ -284,7 +284,6 @@ function go(id) {
           if (Math.hypot((px + 16) - projX, (py + 16) - shotY) < 20) die();
         }
       }
-   }
   
 if (cx >= cur.l) {
     stopBgm();
