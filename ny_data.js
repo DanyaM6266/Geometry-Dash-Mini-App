@@ -36,8 +36,18 @@ const NY_LEVELS = Array.of(
     m: Array.of(Array.of(352,1,0),Array.of(384,1,0),Array.of(416,1,0),Array.of(608,7,1),Array.of(736,13,0),Array.of(896,10,0),Array.of(1088,6,8),Array.of(1120,6,8),Array.of(1280,11,0),Array.of(1440,4,0),Array.of(1632,13,1),Array.of(1632,13,6),Array.of(1856,13,2),Array.of(1856,13,7),Array.of(2080,8,0),Array.of(2272,2,0),Array.of(2272,2,1),Array.of(2272,2,2),Array.of(2464,2,4),Array.of(2464,2,5),Array.of(2464,2,6),Array.of(2688,5,0),Array.of(2880,3,0),Array.of(3008,7,3),Array.of(3168,7,4),Array.of(3360,1,0),Array.of(3392,1,0),Array.of(3552,13,1),Array.of(3744,1,0),Array.of(3776,1,0))
   },
   {
-    id: "ny_10", n: "10. Battle for New Year ⚔️🎄", d: "BOSS", s: 6.8, l: 5200, boss: true, c1: "#1a0010", c2: "#050518",
-    m: Array.of(Array.of(384,1,0),Array.of(416,1,0),Array.of(608,2,0),Array.of(608,2,1),Array.of(768,3,0),Array.of(928,13,2),Array.of(1120,4,0),Array.of(1344,13,1),Array.of(1344,13,7),Array.of(1568,13,4),Array.of(1800,4,0),Array.of(3900,8,0),Array.of(5050,5,0))
+    id: "ny_10", n: "10. Battle for New Year ⚔️🎄", d: "BOSS", s: 6.9, l: 7600, boss: true, c1: "#1a0010", c2: "#050518",
+    m: Array.of(
+      Array.of(384,1,0),Array.of(416,1,0),Array.of(608,2,0),Array.of(608,2,1),Array.of(768,3,0),Array.of(928,13,2),
+      Array.of(1120,4,0),Array.of(1344,13,1),Array.of(1344,13,7),Array.of(1568,13,4),
+      Array.of(1800,4,0),Array.of(2050,1,0),Array.of(2050,6,9),Array.of(2350,2,0),Array.of(2350,2,1),Array.of(2350,1,2),Array.of(2650,6,9),Array.of(2650,6,8),Array.of(2950,1,0),Array.of(2950,1,1),Array.of(3250,13,5),Array.of(3500,1,0),Array.of(3500,6,9),
+      Array.of(3600,8,0),Array.of(3850,13,2),Array.of(3850,13,8),Array.of(4150,2,0),Array.of(4150,2,1),Array.of(4150,2,2),Array.of(4450,2,7),Array.of(4450,2,8),Array.of(4450,2,9),Array.of(4700,13,5),
+      Array.of(4900,12,0),Array.of(5150,2,0),Array.of(5150,2,1),Array.of(5150,2,2),Array.of(5150,2,7),Array.of(5150,2,8),Array.of(5150,2,9),
+      Array.of(5450,13,4),Array.of(5450,13,6),
+      Array.of(5750,2,0),Array.of(5750,2,1),Array.of(5750,2,2),Array.of(5750,2,3),Array.of(5750,2,8),Array.of(5750,2,9),
+      Array.of(6050,13,2),Array.of(6050,13,7),
+      Array.of(6300,5,0)
+    )
   }
 );
 
@@ -49,7 +59,8 @@ const SKINS = Array.of(
   { id: 4, name: "Snowman ⛄", req: "ny_10", pMode: false, txt: "Battle for New Year 100%", c1: "#ffffff", c2: "#d90429", f: 4 },
   { id: 5, name: "Frost ❄️", req: "ny_3", pMode: false, txt: "Candy Cane 100%", c1: "#00bbf9", c2: "#ffffff", f: 1 },
   { id: 6, name: "Emerald 💎", req: "ny_6", pMode: false, txt: "Polar Express 100%", c1: "#70e000", c2: "#00291c", f: 2 },
-  { id: 7, name: "Void 🌀", req: "ny_9", pMode: false, txt: "Blizzard Demon 100%", c1: "#c77dff", c2: "#10002b", f: 3 }
+  { id: 7, name: "Void 🌀", req: "ny_9", pMode: false, txt: "Blizzard Demon 100%", c1: "#c77dff", c2: "#10002b", f: 3 },
+  { id: 8, name: "Boss 😈👑", req: "ny_10", pMode: false, txt: "Battle for New Year 100%", c1: "#9e001c", c2: "#ffd60a", f: 5 }
 );
 
 let best = {}, pBest = {}, snd = true, ac = null, curSkin = 0;
@@ -58,4 +69,3 @@ try {
   pBest = JSON.parse(localStorage.getItem("gdo_p") || "{}");
   curSkin = +localStorage.getItem("gdo_s") || 0;
 } catch (e) {}
-
