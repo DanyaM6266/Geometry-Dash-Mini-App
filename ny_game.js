@@ -294,4 +294,22 @@ if (cx >= cur.l) {
   x.save(); x.translate(px + 16, py + 16); x.rotate(rot * Math.PI / 180); drawIcon(x, md, sk, S, hld); x.restore();
   raf = requestAnimationFrame(lp);
 }
+function dm() {
+  const el = document.getElementById("ll");
+  const passed = NY_LEVELS.filter(v => !v.boss && (Reflect.get(best, v.id) || 0) >= 100).length;
+  el.innerHTML = NY_LEVELS.map(x => {
+    const d1 = (Reflect.get(best, x.id) || 0) >= 100 ? '👑' : '';
+    const d2 = (Reflect.get(pBest, x.id) || 0) >= 100 ? '💎' : '';
+    const locked = x.boss && passed < 5;
+    const cls = x.boss ? 'lvl boss-lvl' : 'lvl';
+    const sub = locked
+      ? ('🔒 Пройди 5 уровней чтобы открыть (' + passed + '/5)')
+      : ('Обычный: ' + (Reflect.get(best, x.id) || 0) + '% • Практика: ' + (Reflect.get(pBest, x.id) || 0) + '%');
+    return '<div class="' + cls + '" style="' + (locked ? 'opacity:0.65' : '') + '" onclick="go(\'' + x.id + '\')">' +
+      '<div><b>' + x.n + ' ' + d1 + d2 + '</b><div style="font-size:12px;opacity:.85;margin-top:4px">' + sub + '</div></div>' +
+      '<span class="tag">' + (locked ? '🔒 5 LVL' : x.d) + '</span></div>';
+  }).join("");
+}
+dm();
+
 dm();
